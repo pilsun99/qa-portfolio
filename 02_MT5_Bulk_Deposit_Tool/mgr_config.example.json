@@ -1,0 +1,6 @@
+{
+  "server": "<host>:443",
+  "login": 0,
+  "password": "",
+  "timeout": 30000
+}

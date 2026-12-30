@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phó Minh Tuấn - Sản phẩm mẫu QA / BA</title>
+<style>
+:root{--teal:#2f6f78;--teal-bg:#4f97a1;--beige:#e7ded5;--ink:#1f2a2c;--muted:#566366;--line:#d9e0e1;--card:#ffffff;--page:#f5f7f7}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;color:var(--ink);background:var(--page);line-height:1.55;font-size:16px}
+a{color:var(--teal)}
+a:focus-visible,summary:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+header{background:var(--teal-bg);color:#fff;padding:40px 24px 36px}
+header .in{max-width:960px;margin:0 auto}
+main{max-width:1008px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:34px;letter-spacing:.5px}
+header p{margin:0;font-size:17px}
+header .note{margin-top:14px;font-size:14px;max-width:720px;opacity:.95}
+nav{background:var(--beige)}
+nav ul{max-width:1008px;margin:0 auto;padding:10px 24px;list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{color:var(--ink);font-weight:bold;text-decoration:none;font-size:15px}
+nav a:hover{text-decoration:underline}
+main{padding:8px 24px 56px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 26px;margin-top:24px}
+h2{margin:0 0 4px;font-size:22px;color:var(--teal)}
+.tag{display:inline-block;font-size:12px;font-weight:bold;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:1px 10px;margin:0 6px 10px 0}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:6px;margin:10px 10px 4px 0}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.shots a{display:block;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.shots img{display:block;width:100%;height:auto}
+.shots span{display:block;font-size:13px;color:var(--muted);padding:6px 8px}
+details{margin-top:12px;border:1px solid var(--line);border-radius:6px;background:#fbfcfc}
+summary{cursor:pointer;padding:10px 14px;font-weight:bold;color:var(--teal)}
+pre{margin:0;padding:14px;overflow:auto;max-height:520px;font-size:13px;line-height:1.45;background:#1f2a2c;color:#e8eeee;border-radius:0 0 6px 6px}
+code{font-family:Consolas,"Courier New",monospace}
+.cmd{background:#eef3f3;border-radius:4px;padding:2px 6px;font-size:14px}
+footer{max-width:1008px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:14px}
+@media (max-width:640px){.shots{grid-template-columns:1fr}header h1{font-size:27px}section{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Phó Minh Tuấn</h1>
+  <p>QA Engineer / Tester · Tiếng Nhật JLPT N2</p>
+  <p class="note">Sản phẩm mẫu lấy từ công việc QA và BA thực tế. Tên dự án, URL, tài khoản, tên API và dữ liệu thật đã được ẩn; số liệu trên màn hình là số mẫu.</p>
+</div></header>
+<nav aria-label="Mục lục"><ul>
+  <li><a href="#prototype">Prototype</a></li>
+  <li><a href="#ba">Phân tích BA</a></li>
+  <li><a href="#script">Script Python</a></li>
+</ul></nav>
+<main>
+
+<section id="prototype">
+  <h2>1. Prototype: màn theo dõi lệnh đang mở</h2>
+  <span class="tag">Business Analysis</span><span class="tag">Prototype HTML</span>
+  <p>Yêu cầu: người dùng xem được các lệnh đang mở của từng EA (Expert Advisor) tại Dashboard và trang lịch sử sử dụng EA. Prototype dùng để chốt giao diện và quy tắc dữ liệu với PO và Dev trước khi code.</p>
+  <a class="btn" href="04_BA_Prototype_OpenTrades/prototype/index.html" target="_blank" rel="noopener">Mở prototype tương tác</a>
+  <a class="btn ghost" href="04_BA_Prototype_OpenTrades/OpenTrades_Prototype_Screens.pdf" target="_blank" rel="noopener">Xem 3 màn dạng PDF</a>
+  <p>Cách thử: bấm <b>EA Usage History</b> ở menu trái, bấm <b>View Details</b> trên một dòng Running, đổi ô <b>Status</b> giữa All / Running / Completed.</p>
+  <div class="shots">
+    <a href="04_BA_Prototype_OpenTrades/01_dashboard.png" target="_blank" rel="noopener"><img src="04_BA_Prototype_OpenTrades/01_dashboard.png" alt="Màn Dashboard: 3 thẻ EA đang chạy, mỗi thẻ có nút View Details" loading="lazy"><span>Dashboard</span></a>
+    <a href="04_BA_Prototype_OpenTrades/02_ea_usage_history.png" target="_blank" rel="noopener"><img src="04_BA_Prototype_OpenTrades/02_ea_usage_history.png" alt="Màn EA Usage History: 4 thẻ tổng hợp, bộ lọc Status và bảng session Running, Completed" loading="lazy"><span>EA Usage History</span></a>
+    <a href="04_BA_Prototype_OpenTrades/03_session_detail.png" target="_blank" rel="noopener"><img src="04_BA_Prototype_OpenTrades/03_session_detail.png" alt="Màn chi tiết session: bảng lệnh đang mở với cột Position, Current price, SL, TP" loading="lazy"><span>Chi tiết session</span></a>
+  </div>
+</section>
+
+<section id="ba">
+  <h2>2. Tài liệu phân tích BA</h2>
+  <span class="tag">Business Analysis</span><span class="tag">2 trang</span>
+  <p>Tài liệu đi kèm prototype ở mục 1, viết cho PO và Dev.</p>
+  <ul>
+    <li>Mục tiêu và hiện trạng hệ thống trước khi thay đổi.</li>
+    <li>5 quyết định thiết kế, gồm cả phần chủ động không làm.</li>
+    <li>Quy tắc tính PnL, Trades, Lots và quy tắc kiểm thử rút ra: All = Running + Completed.</li>
+    <li>5 câu hỏi cần Dev trả lời và thay đổi đề xuất phía API.</li>
+  </ul>
+  <a class="btn" href="04_BA_Prototype_OpenTrades/BA_Analysis_OpenTrades.pdf" target="_blank" rel="noopener">Xem tài liệu (PDF)</a>
+  <a class="btn ghost" href="04_BA_Prototype_OpenTrades/BA_Analysis_OpenTrades.docx">Tải bản Word</a>
+</section>
+
+<section id="script">
+  <h2>3. Script Python hỗ trợ test</h2>
+  <span class="tag">Python</span><span class="tag">Test data</span><span class="tag">Security</span>
+  <p><b>Nạp balance hàng loạt cho tài khoản MT5 test.</b> Thay thao tác tay từng tài khoản khi chuẩn bị dữ liệu test, dùng MT5 Manager API.</p>
+  <ul>
+    <li>Chế độ <span class="cmd">detect</span> chỉ đọc: thống kê currency từng tài khoản, xuất file preview, không nạp tiền.</li>
+    <li>Chế độ <span class="cmd">deposit</span>: nạp theo currency, ghi nhật ký để chạy lại không nạp trùng, đọc balance trước và sau để đối chiếu.</li>
+  </ul>
+  <details><summary>Xem code mt5_bulk_deposit.py</summary><pre><code>&quot;&quot;&quot;
+MT5 test-account funding tool: nap balance hang loat vao cac account MT5 test qua Manager API.
+
+Modes:
+  detect  : CHI DOC. Ket noi, doc group-&gt;currency cua tung account, xuat preview + thong ke.
+            KHONG nap tien.
+  deposit : Nap balance. JPY -&gt; 500000, USD -&gt; 10000. Account la/khong ton tai -&gt; bo qua + log.
+            Ghi ledger de chay lai khong bi nap trung. Ghi balance truoc/sau de doi chung.
+
+Config (JSON), mac dinh: mgr_config.json (cung thu muc voi script)
+  { &quot;server&quot;: &quot;&lt;host&gt;:443&quot;, &quot;login&quot;: &lt;manager_login_int&gt;,
+    &quot;password&quot;: &quot;&lt;manager_password&gt;&quot;, &quot;timeout&quot;: 30000 }
+
+Usage:
+  python mt5_bulk_deposit.py detect
+  python mt5_bulk_deposit.py deposit --limit 3      # test 3 account dau
+  python mt5_bulk_deposit.py deposit                # full
+&quot;&quot;&quot;
+import argparse
+import csv
+import json
+import os
+import sys
+import time
+
+import MT5Manager
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+AMOUNTS = {&quot;JPY&quot;: 500000.0, &quot;USD&quot;: 10000.0}
+DEAL_BALANCE = int(MT5Manager.MTDeal.EnDealAction.DEAL_BALANCE)  # = 2
+COMMENT = &quot;QA test funding&quot;
+# pump toi thieu: USERS | GROUPS | ACTIVITY
+PUMP_MODE = (int(MT5Manager.ManagerAPI.EnPumpModes.PUMP_MODE_USERS)
+             | int(MT5Manager.ManagerAPI.EnPumpModes.PUMP_MODE_GROUPS)
+             | int(MT5Manager.ManagerAPI.EnPumpModes.PUMP_MODE_ACTIVITY))
+
+
+def err():
+    try:
+        return MT5Manager.LastError()
+    except Exception as e:  # noqa
+        return (&quot;?&quot;, &quot;?&quot;, str(e))
+
+
+def load_config(path):
+    with open(path, &quot;r&quot;, encoding=&quot;utf-8-sig&quot;) as f:
+        cfg = json.load(f)
+    for k in (&quot;server&quot;, &quot;login&quot;, &quot;password&quot;):
+        if k not in cfg or cfg[k] in (&quot;&quot;, None):
+            sys.exit(f&quot;[CONFIG] thieu truong &#x27;{k}&#x27; trong {path}&quot;)
+    cfg.setdefault(&quot;timeout&quot;, 30000)
+    cfg[&quot;login&quot;] = int(cfg[&quot;login&quot;])
+    return cfg
+
+
+def load_accounts(path):
+    logins = []
+    with open(path, &quot;r&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            raw = (row.get(&quot;login&quot;) or &quot;&quot;).strip()
+            if not raw:
+                continue
+            try:
+                logins.append(int(raw))
+            except ValueError:
+                print(f&quot;[WARN] login khong hop le, bo qua: {raw!r}&quot;)
+    # loai trung, giu thu tu
+    seen, uniq = set(), []
+    for lg in logins:
+        if lg not in seen:
+            seen.add(lg)
+            uniq.append(lg)
+    return uniq
+
+
+def connect(cfg):
+    mgr = MT5Manager.ManagerAPI()
+    ok = mgr.Connect(cfg[&quot;server&quot;], cfg[&quot;login&quot;], cfg[&quot;password&quot;], PUMP_MODE, cfg[&quot;timeout&quot;])
+    if not ok:
+        sys.exit(f&quot;[CONNECT] that bai toi {cfg[&#x27;server&#x27;]} login {cfg[&#x27;login&#x27;]}: {err()}&quot;)
+    print(f&quot;[CONNECT] OK -&gt; {cfg[&#x27;server&#x27;]} as manager {cfg[&#x27;login&#x27;]}&quot;)
+    return mgr
+
+
+def build_currency_map(mgr, logins):
+    &quot;&quot;&quot;Tra ve dict login -&gt; {group, currency, exists(bool), balance}.&quot;&quot;&quot;
+    info = {}
+    users = mgr.UserGetByLogins(logins)
+    if users is False or users is None:
+        sys.exit(f&quot;[USERS] UserGetByLogins that bai: {err()}&quot;)
+    found = {}
+    for u in users:
+        found[int(u.Login)] = u
+    # group -&gt; currency cache
+    gcur = {}
+    for lg in logins:
+        u = found.get(lg)
+        if u is None:
+            info[lg] = {&quot;group&quot;: &quot;&quot;, &quot;currency&quot;: &quot;&quot;, &quot;exists&quot;: False, &quot;balance&quot;: None}
+            continue
+        grp = u.Group
+        if grp not in gcur:
+            g = mgr.GroupGet(grp)
+            gcur[grp] = (g.Currency if g else &quot;&quot;)
+        info[lg] = {&quot;group&quot;: grp, &quot;currency&quot;: gcur[grp], &quot;exists&quot;: True,
+                    &quot;balance&quot;: float(u.Balance)}
+    return info
+
+
+def get_balance(mgr, login):
+    &quot;&quot;&quot;Doc balance FRESH tu server (UserRequest), khong dung cache pump.&quot;&quot;&quot;
+    u = mgr.UserRequest(login)
+    if not u:
+        return None
+    return float(u.Balance)
+
+
+def write_csv(path, rows, header):
+    with open(path, &quot;w&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        for r in rows:
+            w.writerow([r.get(h, &quot;&quot;) for h in header])
+    print(f&quot;[OUT] {path}&quot;)
+
+
+def load_ledger(path):
+    done = set()
+    if os.path.exists(path):
+        with open(path, &quot;r&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+            for row in csv.DictReader(f):
+                if (row.get(&quot;status&quot;) or &quot;&quot;).upper() == &quot;OK&quot;:
+                    try:
+                        done.add(int(row[&quot;login&quot;]))
+                    except (KeyError, ValueError):
+                        pass
+    return done
+
+
+def append_ledger(path, row):
+    new = not os.path.exists(path)
+    with open(path, &quot;a&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow([&quot;login&quot;, &quot;currency&quot;, &quot;amount&quot;, &quot;status&quot;, &quot;deal_ticket&quot;,
+                        &quot;balance_before&quot;, &quot;balance_after&quot;, &quot;error&quot;])
+        w.writerow([row[&quot;login&quot;], row[&quot;currency&quot;], row[&quot;amount&quot;], row[&quot;status&quot;],
+                    row.get(&quot;deal_ticket&quot;, &quot;&quot;),
+                    row.get(&quot;balance_before&quot;, &quot;&quot;), row.get(&quot;balance_after&quot;, &quot;&quot;),
+                    row.get(&quot;error&quot;, &quot;&quot;)])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument(&quot;mode&quot;, choices=[&quot;detect&quot;, &quot;deposit&quot;])
+    ap.add_argument(&quot;--config&quot;, default=os.path.join(HERE, &quot;mgr_config.json&quot;))
+    ap.add_argument(&quot;--accounts&quot;, default=os.path.join(HERE, &quot;accounts.csv&quot;),
+                    help=&quot;CSV co cot login&quot;)
+    ap.add_argument(&quot;--outdir&quot;, default=os.path.join(HERE, &quot;out&quot;))
+    ap.add_argument(&quot;--limit&quot;, type=int, default=0, help=&quot;chi xu ly N account dau (test)&quot;)
+    args = ap.parse_args()
+
+    os.makedirs(args.outdir, exist_ok=True)
+    cfg = load_config(args.config)
+    logins = load_accounts(args.accounts)
+    if args.limit &gt; 0:
+        logins = logins[:args.limit]
+    print(f&quot;[LOAD] {len(logins)} account tu {args.accounts}&quot;)
+
+    mgr = connect(cfg)
+    try:
+        info = build_currency_map(mgr, logins)
+
+        # thong ke
+        stats = {&quot;JPY&quot;: 0, &quot;USD&quot;: 0, &quot;OTHER&quot;: 0, &quot;MISSING&quot;: 0}
+        preview = []
+        for lg in logins:
+            d = info[lg]
+            cur = d[&quot;currency&quot;]
+            if not d[&quot;exists&quot;]:
+                bucket = &quot;MISSING&quot;
+            elif cur in AMOUNTS:
+                bucket = cur
+            else:
+                bucket = &quot;OTHER&quot;
+            stats[bucket] += 1
+            preview.append({
+                &quot;login&quot;: lg, &quot;group&quot;: d[&quot;group&quot;], &quot;currency&quot;: cur,
+                &quot;exists&quot;: d[&quot;exists&quot;], &quot;balance&quot;: d[&quot;balance&quot;],
+                &quot;planned_amount&quot;: AMOUNTS.get(cur, &quot;&quot;) if d[&quot;exists&quot;] else &quot;&quot;,
+                &quot;bucket&quot;: bucket,
+            })
+
+        write_csv(os.path.join(args.outdir, &quot;preview_currency.csv&quot;), preview,
+                  [&quot;login&quot;, &quot;group&quot;, &quot;currency&quot;, &quot;exists&quot;, &quot;balance&quot;,
+                   &quot;planned_amount&quot;, &quot;bucket&quot;])
+        print(f&quot;[STATS] JPY={stats[&#x27;JPY&#x27;]} USD={stats[&#x27;USD&#x27;]} &quot;
+              f&quot;OTHER={stats[&#x27;OTHER&#x27;]} MISSING={stats[&#x27;MISSING&#x27;]} &quot;
+              f&quot;(tong {len(logins)})&quot;)
+
+        if args.mode == &quot;detect&quot;:
+            print(&quot;[DONE] detect mode: khong nap tien.&quot;)
+            return
+
+        # ===== deposit =====
+        ledger_path = os.path.join(args.outdir, &quot;deposit_ledger.csv&quot;)
+        done = load_ledger(ledger_path)
+        if done:
+            print(f&quot;[LEDGER] {len(done)} account da nap truoc do -&gt; bo qua&quot;)
+
+        results = []
+        n_ok = n_skip = n_fail = 0
+        for lg in logins:
+            d = info[lg]
+            cur = d[&quot;currency&quot;]
+            row = {&quot;login&quot;: lg, &quot;currency&quot;: cur, &quot;amount&quot;: &quot;&quot;, &quot;status&quot;: &quot;&quot;,
+                   &quot;deal_ticket&quot;: &quot;&quot;, &quot;balance_before&quot;: &quot;&quot;, &quot;balance_after&quot;: &quot;&quot;,
+                   &quot;error&quot;: &quot;&quot;}
+
+            if lg in done:
+                row[&quot;status&quot;] = &quot;SKIP_DONE&quot;
+                n_skip += 1
+                results.append(row); continue
+            if not d[&quot;exists&quot;]:
+                row[&quot;status&quot;] = &quot;SKIP_MISSING&quot;; row[&quot;error&quot;] = &quot;account khong ton tai&quot;
+                n_skip += 1; results.append(row); continue
+            if cur not in AMOUNTS:
+                row[&quot;status&quot;] = &quot;SKIP_CURRENCY&quot;; row[&quot;error&quot;] = f&quot;currency={cur!r}&quot;
+                n_skip += 1; results.append(row); continue
+
+            amount = AMOUNTS[cur]
+            row[&quot;amount&quot;] = amount
+            bal_before = get_balance(mgr, lg)   # FRESH
+            row[&quot;balance_before&quot;] = bal_before
+            res = mgr.DealerBalance(lg, amount, DEAL_BALANCE, COMMENT)
+            code = err()[0]
+            if res is False or res is None or code != 0:
+                row[&quot;status&quot;] = &quot;FAIL&quot;; row[&quot;error&quot;] = str(err())
+                n_fail += 1
+            else:
+                row[&quot;deal_ticket&quot;] = int(res)
+                bal_after = get_balance(mgr, lg)  # FRESH
+                row[&quot;balance_after&quot;] = bal_after
+                # kiem tra delta khop amount (dung so hoc float dung sai so nho)
+                if (bal_before is not None and bal_after is not None
+                        and abs((bal_after - bal_before) - amount) &gt; 0.01):
+                    row[&quot;status&quot;] = &quot;OK_DELTA_WARN&quot;
+                    row[&quot;error&quot;] = f&quot;delta={bal_after - bal_before} != {amount}&quot;
+                else:
+                    row[&quot;status&quot;] = &quot;OK&quot;
+                n_ok += 1
+                append_ledger(ledger_path, row)
+            results.append(row)
+            if (n_ok + n_fail) % 25 == 0 and (n_ok + n_fail) &gt; 0:
+                print(f&quot;  ... {n_ok} OK, {n_fail} FAIL, {n_skip} SKIP&quot;)
+
+        write_csv(os.path.join(args.outdir, &quot;deposit_results.csv&quot;), results,
+                  [&quot;login&quot;, &quot;currency&quot;, &quot;amount&quot;, &quot;status&quot;,
+                   &quot;balance_before&quot;, &quot;balance_after&quot;, &quot;error&quot;])
+        print(f&quot;[DONE] OK={n_ok} FAIL={n_fail} SKIP={n_skip} (tong {len(logins)})&quot;)
+    finally:
+        try:
+            mgr.Disconnect()
+        except Exception:  # noqa
+            pass
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+  <p style="margin-top:22px"><b>Scan CVE của dependency.</b> Tra lỗ hổng đã công bố cho danh sách tên@phiên_bản, kèm điểm EPSS và cờ KEV, xuất bảng Markdown. Chỉ dùng thư viện chuẩn của Python và 3 API công khai (OSV, FIRST, CISA).</p>
+  <details><summary>Xem code osv_cve_check.py</summary><pre><code>&quot;&quot;&quot;Tra CVE cho danh sach package@version qua OSV, kem EPSS (FIRST) va KEV (CISA).
+
+Dung:  python -I osv_check.py packages.txt [ecosystem] &gt; ket_qua.md
+packages.txt: moi dong mot &quot;ten@phien_ban&quot;, vi du &quot;lodash@4.17.20&quot;. Dong bat dau bang # bi bo qua.
+ecosystem mac dinh &quot;npm&quot; (khac: PyPI, Go, Maven, NuGet...).
+Chi doc API cong khai (OSV, FIRST, CISA), khong gui du lieu noi bo ra ngoai.
+&quot;&quot;&quot;
+import json
+import sys
+import urllib.request
+
+OSV_QUERY = &quot;https://api.osv.dev/v1/query&quot;
+OSV_VULN = &quot;https://api.osv.dev/v1/vulns/&quot;
+EPSS = &quot;https://api.first.org/data/v1/epss?cve=&quot;
+KEV = &quot;https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json&quot;
+
+
+def get(url, body=None):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, headers={&quot;User-Agent&quot;: &quot;qa-osv-check&quot;})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.load(r)
+
+
+def split_spec(line):
+    i = line.rfind(&quot;@&quot;)
+    return line[:i], line[i + 1:]
+
+
+def fixed_versions(vuln, pkg):
+    out = []
+    for a in vuln.get(&quot;affected&quot;, []):
+        if a[&quot;package&quot;][&quot;name&quot;] != pkg:
+            continue
+        for r in a.get(&quot;ranges&quot;, []):
+            for e in r[&quot;events&quot;]:
+                if &quot;fixed&quot; in e:
+                    out.append(e[&quot;fixed&quot;])
+    return sorted(set(out))
+
+
+def main():
+    sys.stdout.reconfigure(encoding=&quot;utf-8&quot;)  # -I bo qua PYTHONIOENCODING, console/redirect Windows mac dinh cp1252
+    path = sys.argv[1]
+    eco = sys.argv[2] if len(sys.argv) &gt; 2 else &quot;npm&quot;
+    specs = [l.strip() for l in open(path, encoding=&quot;utf-8&quot;) if l.strip() and not l.startswith(&quot;#&quot;)]
+    kev = {v[&quot;cveID&quot;] for v in get(KEV)[&quot;vulnerabilities&quot;]}
+    print(&quot;| Package | Version | Advisory | CVE | Severity | CVSS vector | Fixed in | EPSS | KEV | Summary |&quot;)
+    print(&quot;| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |&quot;)
+    for spec in specs:
+        pkg, ver = split_spec(spec)
+        res = get(OSV_QUERY, {&quot;package&quot;: {&quot;name&quot;: pkg, &quot;ecosystem&quot;: eco}, &quot;version&quot;: ver})
+        vulns = res.get(&quot;vulns&quot;, [])
+        if not vulns:
+            print(f&quot;| {pkg} | {ver} | - | - | - | - | - | - | - | khong co advisory |&quot;)
+        for v in vulns:
+            full = get(OSV_VULN + v[&quot;id&quot;])
+            cves = [a for a in full.get(&quot;aliases&quot;, []) if a.startswith(&quot;CVE-&quot;)]
+            sev = full.get(&quot;database_specific&quot;, {}).get(&quot;severity&quot;, &quot;&quot;)
+            vec = next((s[&quot;score&quot;] for s in full.get(&quot;severity&quot;, []) if s[&quot;type&quot;] == &quot;CVSS_V3&quot;), &quot;&quot;)
+            vec = vec or next((s[&quot;score&quot;] for s in full.get(&quot;severity&quot;, [])), &quot;&quot;)
+            epss = &quot;&quot;
+            if cves:
+                d = get(EPSS + cves[0]).get(&quot;data&quot;, [])
+                epss = d[0][&quot;epss&quot;] if d else &quot;&quot;
+            in_kev = &quot;YES&quot; if any(c in kev for c in cves) else &quot;no&quot;
+            fx = &quot;, &quot;.join(fixed_versions(full, pkg)) or &quot;chua co&quot;
+            summ = full.get(&quot;summary&quot;, &quot;&quot;).replace(&quot;|&quot;, &quot;/&quot;)
+            print(f&quot;| {pkg} | {ver} | {v[&#x27;id&#x27;]} | {&#x27;, &#x27;.join(cves)} | {sev} | {vec} | {fx} | {epss} | {in_kev} | {summ} |&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></details>
+</section>
+
+</main>
+<footer>Code của hai script, prototype và bản nháp tài liệu được làm với sự hỗ trợ của công cụ AI; phần phân tích, quyết định, chạy thử và kiểm chứng kết quả do tôi thực hiện.</footer>
+</body>
+</html>
